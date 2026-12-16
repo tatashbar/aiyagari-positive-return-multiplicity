@@ -1,0 +1,26 @@
+========================================================================
+Example 1 (three wage states)
+wages y = ['1', '31/20', '37/400'], q = 1/2, beta = 1/2, gamma = 200
+perturbation eps = 10^-240; L = [0.910625, 0.910625]
+delta in [1/5000, 1/4000], target M = alpha L/(1-alpha) in [13/100, 7/50]
+(a) nonpositive strip: (r+delta)A(r) <= [0.111643, 0.111643]  < M_lo: True
+(b) hedged r = 13/20: H = ['20/13', '20/13', '257/260']; T = 1.538462, Delta = 0.550000, T' = 1.538462; A <= [0.1375, 0.1375]; (r+delta)A <= [0.0894094, 0.0894094] < M_lo: True; condition (C) log-margin [13.57, 13.57] > 0: True
+(c) sample r = 143/400: paths by start state ('cycle', 'cycle', 'cycle'); A >= [0.444438, 0.444438]; (r+delta)A >= [0.158975, 0.158975] > M_hi: True
+(c) sample r = 9/10: paths by start state ('stay', 'stay', 'stay'); A >= [1.82537, 1.82537]; (r+delta)A >= [1.6432, 1.6432] > M_hi: True
+capital share alpha = M/(L+M) ranges over [0.124925, 0.124925] to [0.133254, 0.133254]
+CERTIFIED: True  (at least 3 positive-return equilibria, none with r <= 0)
+========================================================================
+Example 2 (four wage states)
+wages y = ['31/10', '41/10', '1/10', '531/100'], q = 1/2, beta = 1/2, gamma = 10000
+perturbation eps = 10^-18000; L = [3.142, 3.142]
+delta in [1/10000000, 1/1000000], target M = alpha L/(1-alpha) in [1, 5]
+(a) nonpositive strip: (r+delta)A(r) <= [0.0766045, 0.0766045]  < M_lo: True
+(b) hedged r = 3/10: H = ['31/3', '31/3', '28/3', '361/30']; T = 12.033333, Delta = 2.700000, T' = 12.033333; A <= [1.56, 1.56]; (r+delta)A <= [0.468002, 0.468002] < M_lo: True; condition (C) log-margin [3558.0, 3558.0] > 0: True
+(b) hedged r = 7/10: H = ['31/7', '31/7', '24/7', '401/70']; T = 5.728571, Delta = 2.300000, T' = 5.728571; A <= [1.24, 1.24]; (r+delta)A <= [0.868001, 0.868001] < M_lo: True; condition (C) log-margin [1155.0, 1155.0] > 0: True
+(c) sample r = 1/10: paths by start state ('stay', 'stay', 'stay', 'stay'); A >= [110.158, 110.158]; (r+delta)A >= [11.0158, 11.0158] > M_hi: True
+(c) sample r = 1/2: paths by start state ('cycle', 'cycle', 'cycle', 'cycle'); A >= [11.8028, 11.8028]; (r+delta)A >= [5.90138, 5.90138] > M_hi: True
+(c) sample r = 9/10: paths by start state ('stay', 'stay', 'stay', 'stay'); A >= [44.8077, 44.8077]; (r+delta)A >= [40.3269, 40.3269] > M_hi: True
+capital share alpha = M/(L+M) ranges over [0.241429, 0.241429] to [0.6141, 0.6141]
+CERTIFIED: True  (at least 5 positive-return equilibria, none with r <= 0)
+========================================================================
+ALL CERTIFIED: True

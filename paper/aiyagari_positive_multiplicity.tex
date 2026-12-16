@@ -1,0 +1,857 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+% Latin Modern is used when it is installed; the paper also builds without it.
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={Multiple stationary equilibria with positive interest rates in the Aiyagari model}}
+
+\title{Multiple stationary equilibria with positive interest rates\\ in the Aiyagari model}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Can the Aiyagari model with production, a zero borrowing limit, CRRA utility and Cobb--Douglas
+technology have several stationary equilibria, all with a positive net interest rate? It has been conjectured
+that multiplicity requires negative net returns. We show that it does not. For every $n\ge3$ we construct
+economies with $n$ wage states, full-support transitions and positive depreciation that have at least $2n-3$
+stationary equilibria with a positive net interest rate and none with a nonpositive one. The mechanism is a
+property of the income process: at some interest rates the present value of future wages is known one period in
+advance, so total wealth is riskless and precautionary saving is bounded independently of risk aversion; at the
+rates in between it is not, and with high risk aversion saving becomes large. Two examples are certified by
+interval arithmetic: three wage states with relative risk aversion 200 and three positive-return equilibria,
+and four wage states with five. The examples need extreme parameters: very high risk aversion, transitions
+outside a sparse pattern with probability $10^{-240}$ or less, and depreciation near zero. They are
+counterexamples, not calibrations, and say nothing about how common multiplicity is at ordinary parameters.
+\end{abstract}
+
+\noindent\textbf{Keywords:} incomplete markets; Aiyagari model; multiple equilibria; stationary equilibrium;
+precautionary saving; interest rate.
+
+\noindent\textbf{JEL codes:} C62, D52, E21.
+
+\section{Introduction}
+
+The model of Aiyagari~\cite{aiyagari} is the standard general-equilibrium model of precautionary saving: households
+face uninsurable wage risk, can save in capital but cannot borrow, and the interest rate clears the capital
+market. Whether its stationary equilibrium is unique has been open for a long time. Uniqueness is known when
+relative risk aversion is at most one~\cite{light2020,achdou}, and existence is known in general~\cite{acikgoz}. A\c{c}\i{}kg\"{o}z~\cite{acikgoz} also showed a numerical example with several equilibria at extreme
+parameters. Walsh and Young~\cite{walsh_young} found many numerical examples, and Walsh~\cite{walsh2026} proved multiplicity in a
+canonical two-state economy. In all the examples of Walsh and Young~\cite{walsh_young} at least one equilibrium has a
+negative net return, that is, a rental rate below depreciation. Walsh~\cite{walsh2026} conjectures that negative
+net returns are necessary for multiplicity.
+
+This paper shows that they are not. Theorem~\ref{thm:main} constructs, for every $n\ge3$, economies with $n$
+wage states that satisfy all the standard assumptions (CRRA utility with risk aversion above one, a zero
+borrowing limit, Cobb--Douglas production, positive depreciation, distinct positive wages and full-support
+transitions) and have at least $2n-3$ stationary equilibria, each with a positive net interest rate, and no
+equilibrium with a nonpositive one. Theorem~\ref{thm:examples} gives two explicit economies, certified by a
+program that uses only exact rational inputs and outward-rounded interval arithmetic: one with three wage
+states, relative risk aversion $200$ and three positive-return equilibria, and one with four wage states,
+risk aversion $10^4$ and five.
+
+\paragraph{The mechanism.} The household's total wealth is its financial wealth plus the present value of its
+future wages. How risky total wealth is depends on the interest rate used to discount future wages. Consider a
+wage process in which only one state has a random successor. At most interest rates the two possible
+successors have different present values of future wages, so a household in that state faces a random change
+of total wealth. At some interest rates, however, the two present values coincide. Then the household knows
+next period's total wealth today, whatever the wage turns out to be, and its only problem is a borrowing limit
+that moves in a predictable way. We call such a rate \emph{hedged}. At a hedged rate saving is bounded by a
+number that does not depend on risk aversion (Proposition~\ref{prop:hedge}). At an unhedged rate a household
+with high risk aversion saves a great deal, because a large stock of assets is the only protection against the
+risk to its total wealth; we give a lower bound on mean assets that grows linearly with risk aversion
+(Proposition~\ref{prop:path} and Corollary~\ref{cor:growth}). With $n$ wage states the wages can be chosen so
+that $n-2$ given rates in $(0,1/\beta-1)$ are hedged. Between and around them, asset supply is high; at them,
+it is low. The capital market then clears at least twice near each hedged rate, and once more at a low positive
+rate. Depreciation is chosen small so that no equilibrium exists at nonpositive net returns.
+
+The mechanism is related to the one behind the multiple equilibria of Toda~\cite{toda2017} in a Huggett economy
+with exponential utility: there, too, multiplicity comes from the way serial dependence of income interacts
+with the interest rate at which future income is valued.
+
+\paragraph{What the examples need.} The examples are far from calibrated economies, and we do not claim that
+positive-return multiplicity arises at ordinary parameters. Relative risk aversion is $200$ in the three-state
+example and $10^4$ in the four-state example. The transitions follow a sparse pattern, and every other
+transition has probability $10^{-240}$ (respectively $10^{-18000}$); the full support is needed only to meet the
+standard assumptions under which the stationary distribution is unique and mean assets are continuous in the
+interest rate. Depreciation is at most $1/4000$, and wages differ by a factor of about $17$ (respectively $53$).
+The general theorem needs risk aversion large, off-pattern transitions rare and depreciation small. The
+two-state case, to which the multiplicity results of Walsh~\cite{walsh2026} apply, is not covered: our construction
+needs at least three wage states.
+
+\paragraph{Related work.} Aiyagari~\cite{aiyagari} and Huggett~\cite{huggett} set out the model. A\c{c}\i{}kg\"{o}z~\cite{acikgoz} proves
+existence of a stationary equilibrium with production, a unique stationary distribution of the household
+problem and continuity of aggregate asset supply on the relevant range of interest rates, and shows a numerical
+example with multiple equilibria at $\beta=0.1$, risk aversion $6.5$ and full depreciation. Walsh and Young~\cite{walsh_young}
+report that the crossings shown in that example are at net returns above zero, that a third equilibrium with a
+negative net return was likely also present, and that with A\c{c}\i{}kg\"{o}z's parameters they needed a higher capital
+share to reproduce multiplicity. To our knowledge this numerical example is the only earlier indication of two
+equilibria with positive net returns; it is not proved, and it is reported together with a negative-return
+equilibrium. Light~\cite{light2020} proves uniqueness in the Aiyagari model when relative risk aversion is at most
+one; Light~\cite{light2023} proves uniqueness in an exchange economy with many goods and a risk-free bond
+when the elasticity of substitution is at least one. Achdou, Han, Lasry, Lions and Moll~\cite{achdou} prove uniqueness
+in continuous time when the intertemporal elasticity of substitution is at least one. Toda~\cite{toda2017}
+constructs Huggett economies with exponential utility and multiple stationary equilibria. Walsh and Young~\cite{walsh_young}
+find multiplicity in a large share of randomly drawn Aiyagari economies with a disaster wage state and high
+depreciation; in their examples one or more equilibria have negative net returns. Walsh~\cite{walsh2026} proves the
+existence of three steady states in a two-state Aiyagari economy and conjectures that negative returns are
+necessary. Toda and Walsh~\cite{toda_walsh} survey uniqueness results. Pr\"{o}hl~\cite{proehl} proves existence and uniqueness of
+recursive equilibria with aggregate risk; without aggregate risk her uniqueness result concerns the equilibrium
+path from a given initial distribution and, as she notes, is not a statement about stationary equilibria, so it
+is not contradicted by multiple steady states. Walsh and Young~\cite{walsh_young} report that the quantity
+$\beta(1-\delta)^{1-\gamma}$, which enters Pr\"{o}hl's sufficient condition, exceeds $1.25$ in all their
+multiplicity examples; in our examples it is below $0.53$. H\"{o}fer~\cite{hofer} studies stationary heterogeneous-agent
+models in continuous time and obtains multiple equilibria from government deficits. Hirano and Toda~\cite{hirano_toda} study
+when the interest rate in Bewley-type economies must lie below the growth rate, which makes bubbles necessary;
+in our economies there is no growth and every equilibrium we construct has a positive net return.
+
+Section~\ref{sec:model} states the model. Section~\ref{sec:bounds} proves the two bounds on saving.
+Section~\ref{sec:main} states and proves the main theorem. Section~\ref{sec:examples} gives the certified
+examples and a numerical illustration. Section~\ref{sec:discussion} discusses the limits.
+
+\section{Model}\label{sec:model}
+
+\paragraph{Households.} There is a continuum of households of mass one. Each household's labor efficiency
+follows a Markov chain on $S=\{0,1,\dots,n-1\}$ with transition matrix $P$ and efficiency $y_j>0$ in state $j$,
+independently across households. We assume that $P$ is irreducible, write $\pi$ for its stationary distribution
+(a row vector), and put $L=\pi y$, $d=\min_j y_j$ and $D=\max_j y_j$. A household with assets $a\ge0$ in state
+$j$ facing the gross interest rate $R=1+r$ and the wage $w$ chooses consumption $c$ and next assets $a'$ with
+\[
+ c+a'=Ra+wy_j,\qquad a'\ge0,
+\]
+to maximize $\E\sum_{t\ge0}\beta^tu(c_t)$, where $\beta\in(0,1)$ and $u(c)=c^{1-\gamma}/(1-\gamma)$ with
+$\gamma>1$. The net interest rate $r$ ranges over $(-1,1/\beta-1)$, so that $\beta R<1$. We write $c_j(a)$
+and $a'_j(a)=Ra+y_j-c_j(a)$ for the optimal policy at wage $w=1$.
+
+\paragraph{Firms and equilibrium.} Output is $K^\alpha N^{1-\alpha}$ with $\alpha\in(0,1)$, and capital
+depreciates at rate $\delta\in(0,1)$. Competitive firms pay the rental rate $r+\delta=\alpha(K/N)^{\alpha-1}$
+and the wage $w=(1-\alpha)(K/N)^\alpha$, and $N=L$.
+
+\begin{definition}\label{def:eq}
+A stationary equilibrium is a net interest rate $r\in(-\delta,1/\beta-1)$ with the wage
+$w=(1-\alpha)(K/N)^{\alpha}$ given by $r+\delta=\alpha(K/N)^{\alpha-1}$, together with a stationary
+distribution of the household's assets and state under the optimal policy at $(r,w)$, such that mean assets
+equal $K$.
+\end{definition}
+
+As usual, only rates with $\beta R<1$ are considered; mean assets become unbounded as $r$ rises to $1/\beta-1$
+(A\c{c}\i{}kg\"{o}z~\cite{acikgoz}, Proposition~6 of the working-paper version).
+We say that the equilibrium has a positive (nonpositive) net return when $r>0$ ($r\le0$). In the notation of
+Walsh~\cite{walsh2026}, where $r$ denotes the rental rate, a negative net return is a rental rate below depreciation.
+
+\begin{lemma}[Standard properties]\label{lem:standard}
+Let $-1<r<1/\beta-1$. Parts (a), (b) and (e) hold for every transition matrix $P$; parts (c) and (d) hold
+when $P$ is irreducible and aperiodic with $P_{jj}>0$ for a state $j$ of lowest efficiency (this is the case when
+every entry of $P$ is positive).
+\begin{enumerate}
+\item[(a)] The household problem has a unique optimal policy. It satisfies the Euler inequality
+\begin{equation}\label{eq:euler}
+ u'(c_j(a))\ \ge\ \beta R\sum_{i}P_{ji}\,u'\bigl(c_i(a'_j(a))\bigr),
+\end{equation}
+with equality when $a'_j(a)>0$.
+\item[(b)] Let $c^0_j(a)=Ra+y_j$ and, for $N\ge1$, let $c^N_j(a)$ be the consumption of a household with
+$N$ further periods: $c^N_j(a)=Ra+y_j$ if $u'(Ra+y_j)\ge\beta R\sum_iP_{ji}u'(c^{N-1}_i(0))$, and otherwise the
+unique $c<Ra+y_j$ with $u'(c)=\beta R\sum_iP_{ji}u'(c^{N-1}_i(Ra+y_j-c))$ (unique because each
+$c^{N-1}_i$ is increasing in assets, which time iteration preserves). Then $c^N_j(a)\to c_j(a)$ for all
+$(a,j)$.
+\item[(c)] The process $(a_t,j_t)$ under the optimal policy has a unique stationary distribution, and its
+support is bounded.
+\item[(d)] Mean assets at wage one under this distribution, $A(r)$, are a continuous function of $r$ on
+$[0,1/\beta-1)$, and more generally on every compact interval of rates with $\beta R<1$ on which the asset
+space is uniformly bounded; Lemma~\ref{lem:floor}(b) below shows that this is so on $[0,\bar r]$ for every
+$\bar r<1/\beta-1$.
+\item[(e)] At wage $w$ the optimal assets and consumption are $w$ times those at wage one.
+\end{enumerate}
+\end{lemma}
+
+These facts are known. Parts~(a) and~(b), the latter being the convergence of time iteration from the policy that
+consumes all cash on hand, follow from Theorem~2.2 of Ma, Stachurski and Toda~\cite{mst}: the optimal policy is the unique fixed point
+of the time iteration operator, the fixed point satisfies the first-order condition \eqref{eq:euler}, and
+iteration converges from every policy in their candidate class, which contains the policy $c^0$; their conditions hold here because
+$\beta R<1$, wages are positive and bounded, and every efficiency level is positive. Parts~(c) and~(d) are in
+A\c{c}\i{}kg\"{o}z~\cite{acikgoz}: in the working-paper version, Propositions~4 and~5 give the bounded support and the unique
+stationary distribution under the assumption that the lowest state has a positive probability of staying; Lemma
+G.3 gives continuity of the policy in $r$ on compact sets with $\beta R<1$, and the proof of his Theorem~1 then
+uses Theorem~12.13 of Stokey, Lucas and Prescott~\cite{slp} and the uniformly bounded support to obtain continuity of $A$ on every compact
+subinterval. Part~(e) follows from the homogeneity of CRRA utility (Lemma H.1 in the working-paper version of
+A\c{c}\i{}kg\"{o}z~\cite{acikgoz}). Lemma~\ref{lem:floor}(b) below gives an explicit bound on the support.
+
+\begin{lemma}[Clearing]\label{lem:clearing}
+Under the conditions of Lemma~\ref{lem:standard}, $r\in(-\delta,1/\beta-1)$ is a stationary equilibrium if and
+only if
+\begin{equation}\label{eq:clearing}
+ (r+\delta)\,A(r)=M,\qquad M=\frac{\alpha L}{1-\alpha}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:standard}(e), mean assets at wage $w$ are $wA(r)$. The firm's conditions give
+$(r+\delta)K=\alpha K^\alpha L^{1-\alpha}$ and $wL=(1-\alpha)K^\alpha L^{1-\alpha}$, so $K=wA(r)$ is equivalent
+to $(r+\delta)wA(r)=(r+\delta)K=\alpha wL/(1-\alpha)$. Conversely, for each root $r$ the capital-labor ratio is
+determined by the rental rate and gives the wage and capital.
+\end{proof}
+
+Distinct roots of \eqref{eq:clearing} are distinct equilibria, with different interest rates, wages and capital
+stocks. Counting equilibria is therefore counting roots of \eqref{eq:clearing}.
+
+\section{Two bounds on saving}\label{sec:bounds}
+
+Throughout this section the wage is one. We first record two simple bounds.
+
+\begin{lemma}\label{lem:floor}
+Let $\beta R<1$.
+\begin{enumerate}
+\item[(a)] $c_j(a)\ge d$ for all $a\ge0$ and $j$.
+\item[(b)] If $\beta R^{1-\gamma}<1$, put $\bar s=(\beta R^{1-\gamma})^{1/\gamma}<1$ and $g=(\beta R)^{1/\gamma}$.
+Then $c_j(a)\ge(1-\bar s)(Ra+y_j)$, so $a'_j(a)\le g\,a+\bar sD$, and every stationary distribution is supported
+in $[0,\bar sD/(1-g)]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Both parts are proved for the iterates $c^N$ of Lemma~\ref{lem:standard}(b) by induction and carry over to the
+limit. For~(a): $c^0_j(a)=Ra+y_j\ge d$. Suppose $c^{N-1}\ge d$ everywhere. If $c^N_j(a)=Ra+y_j$ it is at least
+$d$. Otherwise $u'(c^N_j(a))=\beta R\sum_iP_{ji}u'(c^{N-1}_i(\cdot))\le\beta Ru'(d)<u'(d)$, so $c^N_j(a)>d$.
+
+For~(b) write $x=Ra+y_j$ for cash on hand. Clearly $c^0=x\ge(1-\bar s)x$. Suppose the bound holds for $c^{N-1}$
+and $c=c^N_j(a)<(1-\bar s)x$. Then saving $b=x-c>\bar sx>0$, so the Euler equation holds, and next period's
+cash on hand is at least $Rb$, so that $c^{N-1}_i(b)\ge(1-\bar s)(Rb+y_i)\ge(1-\bar s)Rb$. Hence
+\begin{align*}
+ u'(c)&=\beta R\sum_iP_{ji}u'\bigl(c^{N-1}_i(b)\bigr)\le\beta R\,u'\bigl((1-\bar s)Rb\bigr)
+ <\beta R\,u'\bigl((1-\bar s)R\bar sx\bigr)\\
+ &=\beta R^{1-\gamma}\bar s^{-\gamma}u'\bigl((1-\bar s)x\bigr)=u'\bigl((1-\bar s)x\bigr),
+\end{align*}
+which contradicts $c<(1-\bar s)x$. Then $a'\le\bar sx\le\bar sRa+\bar sD=ga+\bar sD$. Iterating, $a_t\le
+g^ta_0+\bar sD/(1-g)$, so no stationary distribution puts mass above $\bar sD/(1-g)$.
+\end{proof}
+
+Part~(b) is a version of the linear lower bound on consumption in Proposition~2.6 of Ma, Stachurski and Toda~\cite{mst}.
+
+\subsection{Hedged interest rates}
+
+Let $P_0$ be an irreducible transition matrix, which will later carry the sparse pattern of transitions, and
+let $R>1$. Put
+\[
+ H=(RI-P_0)^{-1}y=\sum_{s\ge0}R^{-s-1}P_0^{\,s}\,y .
+\]
+$H_j$ is the expected present value, in units of beginning-of-period assets, of the efficiency units from
+today on, given today's state $j$ and the transitions $P_0$. It satisfies $RH_j=y_j+(P_0H)_j$.
+
+\begin{definition}\label{def:hedge}
+The gross rate $R>1$ is \emph{hedged} for $(P_0,y)$ if, for every state $j$, all successors $i$ of $j$ (states
+with $P_0(j,i)>0$) have the same value $H_i=:\kappa_j$.
+\end{definition}
+
+At a hedged rate the present value of future wages from tomorrow on is known today. Write $Z=a+H_j$ for total
+wealth. If the household moves only along transitions of $P_0$, then
+\[
+ c+Z'=RZ,\qquad Z'\ge\kappa_j,
+\]
+because $RZ=Ra+y_j+\kappa_j$ and $Z'=a'+\kappa_j$. Total wealth evolves without risk, and the only constraint is
+a floor that is known one period in advance. The next proposition shows that this removes precautionary saving,
+whatever the risk aversion, and that the conclusion survives transitions outside the pattern of $P_0$ if they are
+rare enough.
+
+\begin{proposition}[Saving at a hedged rate]\label{prop:hedge}
+Let $R>1$ be hedged for $(P_0,y)$ with $\beta R<1$, and put $T=\max_jH_j$ and $\Delta=\max_jH_j-\min_jH_j$. Let
+$P$ be a transition matrix such that, for every $j$, the probability that $P$ moves from $j$ to a state that is
+not a successor of $j$ under $P_0$ is at most $\varepsilon\ge0$. For a stationary distribution of the
+household's assets and state, let $\pi$ denote its marginal on states (a stationary distribution of $P$; when $P$
+is irreducible, the only one).
+\begin{enumerate}
+\item[(a)] If $\varepsilon=0$, every stationary distribution of the household's assets and state satisfies
+\[
+ A\ \le\ T-\pi H,
+\]
+a bound that does not depend on $\gamma$.
+\item[(b)] Let $\varepsilon>0$, $T'\ge T$ and $g'\in((\beta R)^{1/\gamma},1)$, put $k'=R-g'$, and suppose
+$g'rT'>k'\Delta$. Let
+\[
+ K=\max\Bigl\{\frac{rT'}{g'rT'-k'\Delta},\ \frac{rT'+k'\Delta/g'}{d}\Bigr\}.
+\]
+If
+\begin{equation}\label{eq:C}
+ \beta R\,\varepsilon\,K^{\gamma}\ \le\ 1-\beta R\,g'^{-\gamma},
+\end{equation}
+then every stationary distribution satisfies
+\[
+ A\ \le\ T'-\pi H+\frac{\varepsilon\Delta}{1-g'} .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $Z=a+H_j$. When the household in state $j$ chooses $a'$, put $X=a'+\kappa_j$. If the next state $j'$ is a
+successor of $j$ under $P_0$, next total wealth is $Z'=X$; otherwise $Z'=X+\xi$ with $\xi=H_{j'}-\kappa_j$ and
+$|\xi|\le\Delta$. The constraint $a'\ge0$ is $X\ge\kappa_j$, and consumption is $c=RZ-X$. Write $C^N_j(Z)$ for
+the iterates of Lemma~\ref{lem:standard}(b) expressed in total wealth.
+
+We prove (b); part (a) is the same argument with no transitions off the pattern, see the end of the proof. Put
+$\tilde c(Z)=k'(Z-T')+rT'$, which is positive and increasing for $Z\ge T'$.
+
+\emph{Step 1: $C^N_j(Z)\ge\tilde c(Z)$ for all $N$, all $j$ and all $Z\ge T'$.} For $N=0$,
+$C^0_j(Z)=RZ-\kappa_j\ge RZ-T'=\tilde c(Z)+g'(Z-T')\ge\tilde c(Z)$. Suppose the claim holds for $N-1$, and
+suppose $C=C^N_j(Z)<\tilde c(Z)$ for some $Z\ge T'$. Then $X=RZ-C>RZ-\tilde c(Z)=T'+g'(Z-T')\ge T'\ge\kappa_j$,
+so saving is positive and the Euler equation holds:
+\[
+ u'(C)=\beta R\Bigl[\sum_{i\in\mathrm{succ}(j)}P_{ji}u'\bigl(C^{N-1}_i(X)\bigr)
+ +\sum_{i\notin\mathrm{succ}(j)}P_{ji}u'\bigl(C^{N-1}_i(X+\xi_i)\bigr)\Bigr].
+\]
+On the pattern, $X\ge T'$ and the induction hypothesis give
+$C^{N-1}_i(X)\ge\tilde c(X)>\tilde c(T'+g'(Z-T'))=k'g'(Z-T')+rT'\ge g'\tilde c(Z)$. Off the pattern there are
+two cases. If $X-\Delta\ge T'$, then $C^{N-1}_i(X+\xi_i)\ge\tilde c(X-\Delta)>g'\tilde c(Z)-k'\Delta\ge
+\tilde c(Z)(g'-k'\Delta/(rT'))$, using $\tilde c(Z)\ge rT'$; so $\tilde c(Z)/C^{N-1}_i\le K$. If $X-\Delta<T'$,
+then $T'+g'(Z-T')<X<T'+\Delta$, so $\tilde c(Z)<rT'+k'\Delta/g'$, while $C^{N-1}_i\ge d$ by
+Lemma~\ref{lem:floor}(a); again $\tilde c(Z)/C^{N-1}_i\le K$. Since the probability off the pattern is at most
+$\varepsilon$,
+\[
+ u'(C)<\beta R\,g'^{-\gamma}u'(\tilde c(Z))+\beta R\,\varepsilon\,K^{\gamma}u'(\tilde c(Z))\le u'(\tilde c(Z))
+\]
+by \eqref{eq:C}. But $C<\tilde c(Z)$ gives $u'(C)>u'(\tilde c(Z))$, a contradiction. By
+Lemma~\ref{lem:standard}(b) the limit policy also satisfies $C_j(Z)\ge\tilde c(Z)$ for $Z\ge T'$.
+
+\emph{Step 2: the law of motion of total wealth.} For $Z\ge T'$, Step~1 gives $X=RZ-C_j(Z)\le T'+g'(Z-T')$. For
+$Z<T'$ we claim $X\le T'$. If not, saving is positive, $C=RZ-X<rT'$, and the Euler equation
+\eqref{eq:euler} with Step~1 and Lemma~\ref{lem:floor}(a) gives $u'(C)<\beta R[u'(rT')+\varepsilon u'(d)]$.
+Condition \eqref{eq:C} implies $\beta R\varepsilon(rT'/d)^\gamma\le1-\beta R$ because $K\ge rT'/d$ and
+$g'^{-\gamma}>1$, so $u'(C)<u'(rT')$, that is $C>rT'$, a contradiction. Hence, with $V=(Z-T')^+$,
+\[
+ V'\le g'V+\xi^+\,\1\{j'\notin\mathrm{succ}(j)\}\le g'V+\Delta\,\1\{j'\notin\mathrm{succ}(j)\}.
+\]
+
+\emph{Step 3: the stationary bound.} Under a stationary distribution, $V$ is bounded by
+Lemma~\ref{lem:floor}(b) (with $R>1$), so taking expectations gives $\E V\le g'\E V+\varepsilon\Delta$, i.e.
+$\E V\le\varepsilon\Delta/(1-g')$. Therefore $A=\E Z-\pi H\le T'+\E V-\pi H$, which is (b).
+
+For (a), with $\varepsilon=0$ there are no transitions off the pattern, the bound $C^{N-1}_i\ge d$ is never used,
+and Steps~1 and~2 hold with $T'=T$ and any $g'\in((\beta R)^{1/\gamma},1)$ (only $\beta Rg'^{-\gamma}<1$ is
+used). Step~2 then gives $Z'\le T+g'(Z-T)^+$ along every path, so $Z_t\le T+g'^{\,t}(Z_0-T)^+$, and no stationary
+distribution puts mass on $Z>T$; hence $A=\E Z-\pi H\le T-\pi H$. The stationary distribution here need not have
+bounded support a priori; the pathwise bound does not need it.
+\end{proof}
+
+The bound in (a) is attained by a simple plan: hold total wealth at $T$ and consume $rT$. The numerical solution
+in Section~\ref{sec:examples} shows that the true policy is close to it.
+
+\subsection{A ceiling on consumption and a floor on mean assets}
+
+The Euler inequality \eqref{eq:euler} bounds how fast consumption can fall: for every successor $i$ of $j$,
+\begin{equation}\label{eq:fall}
+ c_i(a'_j(a))\ \ge\ \bigl(\beta R\,P_{ji}\bigr)^{1/\gamma}c_j(a),
+\end{equation}
+because the right side of \eqref{eq:euler} is at least $\beta RP_{ji}u'(c_i(a'_j(a)))$. With high risk aversion
+the factor is close to one: consumption can fall only slowly along any path of positive probability. A household
+that cannot let consumption fall must hold enough assets to finance its current consumption along the worst
+path of wages. This gives a ceiling on consumption.
+
+\begin{proposition}[Consumption ceiling]\label{prop:path}
+Let $\beta R<1$ and let $j_0,j_1,\dots,j_t$ be states with $P(j_s,j_{s+1})>0$. Put
+$\theta_s=(\beta RP(j_s,j_{s+1}))^{1/\gamma}$,
+\[
+ Y=\sum_{s=0}^{t-1}R^{-1-s}y_{j_s},\qquad \Phi=\sum_{s=0}^{t-1}R^{-1-s}\prod_{u<s}\theta_u .
+\]
+Then $c_{j_0}(a)\le(a+Y)/\Phi$ for all $a\ge0$.
+\end{proposition}
+
+\begin{proof}
+Start at $(a,j_0)$ and follow the optimal policy along the given states. By \eqref{eq:fall},
+$c_s\ge c_0\prod_{u<s}\theta_u$. The budget gives $a_t=R^ta+\sum_{s<t}R^{t-1-s}(y_{j_s}-c_s)\ge0$, that is
+$a\ge\sum_{s<t}R^{-1-s}(c_s-y_{j_s})\ge c_0\Phi-Y$.
+\end{proof}
+
+\begin{corollary}[Floor on mean assets]\label{cor:floor}
+Let $0<r<1/\beta-1$, let $P$ be irreducible with stationary distribution $\pi$, and choose for each state $j$ a path as in
+Proposition~\ref{prop:path}, with values $Y_j$ and $\Phi_j$. Put $\Phi_{\min}=\min_j\Phi_j$. Then mean assets
+under any stationary distribution satisfy
+\[
+ A\ \ge\ \frac{L-\sum_j\pi_jY_j/\Phi_j}{1/\Phi_{\min}-r}.
+\]
+\end{corollary}
+
+\begin{proof}
+The support is bounded by Lemma~\ref{lem:floor}(b), since $R>1$ gives $\beta R^{1-\gamma}<1$. Stationarity and
+the budget give $\E c=(R-1)A+L=rA+L$. By Proposition~\ref{prop:path},
+$\E c\le\E[(a+Y_J)/\Phi_J]\le A/\Phi_{\min}+\sum_j\pi_jY_j/\Phi_j$. The denominator is positive because
+$\Phi_j<\sum_{s\ge0}R^{-1-s}=1/r$.
+\end{proof}
+
+To see how the floor grows with risk aversion, take infinite paths. Let $W_j$ be the smallest present value
+$\sum_{s\ge0}R^{-1-s}y_{j_s}$ over all infinite paths from $j$ that use only transitions of a matrix $P_0$. It
+solves $RW_j=y_j+\min_{i\in\mathrm{succ}(j)}W_i$, and the minimum is attained by a path that chooses, in each
+state, a fixed successor.
+
+\begin{lemma}\label{lem:W}
+Let $P_0$ be irreducible with stationary distribution $\pi_0$, let $R>1$, and let $L_0=\pi_0y$. Then $W\le H$,
+$r\pi_0H=L_0$, and $W=H$ if and only if $R$ is hedged for $(P_0,y)$. In particular $\pi_0(y-rW)=r\pi_0(H-W)>0$
+at every rate that is not hedged.
+\end{lemma}
+
+\begin{proof}
+$W$ and $H$ are the fixed points of the monotone contractions $v\mapsto(y+\min_{\mathrm{succ}}v)/R$ and $v\mapsto
+(y+P_0v)/R$, and the first map lies below the second, so $W\le H$. Multiplying $RH=y+P_0H$ by $\pi_0$ gives
+$R\pi_0H=L_0+\pi_0H$. If $W=H$, then in every row the minimum of $H$ over the successors equals its average,
+so $H$ is constant on the successors and $R$ is hedged. If $R$ is hedged, then $RH_j=y_j+H_{j'}$ for every
+successor $j'$, so every path from $j$ has present value $H_j$, and $W=H$. Since $\pi_0$ has full support, $W\ne
+H$ with $W\le H$ gives $\pi_0(H-W)>0$.
+\end{proof}
+
+\begin{corollary}[Saving at an unhedged rate]\label{cor:growth}
+Let $r>0$ and $\beta R<1$, let every transition of $P_0$ have probability at least $\underline p>0$ under $P$, and
+put $\tilde\theta=(\beta R\underline p)^{1/\gamma}$. Then $c_j(a)\le(R-\tilde\theta)(a+W_j)$ for all $(a,j)$, and
+mean assets under any stationary distribution (its support is bounded by Lemma~\ref{lem:floor}(b))
+satisfy, with $\pi$ the stationary distribution of $P$ and $L=\pi y$,
+\[
+ A\ \ge\ \frac{\pi(y-rW)}{1-\tilde\theta}-\pi W .
+\]
+Since $1-\tilde\theta\le(-\log(\beta R)+\log(1/\underline p))/\gamma$, the floor grows linearly in $\gamma$
+whenever $\pi(y-rW)>0$.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:path} to a minimizing path for $W_j$, truncated at $t$, and let $t\to\infty$; every
+$\theta_s\ge\tilde\theta$, so $\Phi\ge\sum_sR^{-1-s}\tilde\theta^s=1/(R-\tilde\theta)$. Then $rA+L=\E c\le
+(R-\tilde\theta)(A+\pi W)$, which rearranges to the bound because $R-\tilde\theta-r=1-\tilde\theta$. The last
+statement uses $1-e^{-x}\le x$.
+\end{proof}
+
+At a hedged rate $W=H$ and $\pi_0(y-rW)=0$, so Corollary~\ref{cor:growth} has no force, as it must: by
+Proposition~\ref{prop:hedge} saving stays bounded there. At an unhedged rate the floor is of order $\gamma$.
+
+\section{Multiplicity with positive net returns}\label{sec:main}
+
+\paragraph{The wage process.} Fix $n\ge3$ and $q\in(0,1)$. Let $P_0$ be the chain in which state $0$ stays
+with probability $q$ and moves to state $1$ with probability $1-q$, and the states $1,2,\dots,n-1$ are visited
+in order before the chain returns to $0$:
+\[
+ P_0(0,0)=q,\quad P_0(0,1)=1-q,\quad P_0(j,j+1)=1\ (1\le j\le n-2),\quad P_0(n-1,0)=1 .
+\]
+$P_0$ is irreducible and aperiodic. The only random transition is the one out of state $0$, so $R$ is hedged
+for $(P_0,y)$ exactly when $H_0=H_1$.
+
+\begin{lemma}\label{lem:hedgepoly}
+For $R>1$, $H_0=H_1$ if and only if
+\[
+ Q(R):=\sum_{j=1}^{n-1}(y_j-y_0)R^{\,n-1-j}=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+If $H_0=H_1$, the equation of row $0$ gives $RH_0=y_0+H_0$, so $H_0=y_0/r$. The deterministic rows give
+$H_1=\sum_{j=1}^{n-1}R^{-j}y_j+R^{-(n-1)}H_0$. Setting $H_1=y_0/r$ and using $(1-R^{-(n-1)})/r=\sum_{j=1}^{n-1}
+R^{-j}$ gives $\sum_{j=1}^{n-1}(y_j-y_0)R^{-j}=0$, which is $Q(R)=0$. Conversely, if $Q(R)=0$, the vector with
+$H_0=H_1=y_0/r$ and $H_j$ ($j\ge2$) defined by the deterministic rows $RH_j=y_j+H_{j+1}$ ($2\le j\le n-2$) and $RH_{n-1}=y_{n-1}+H_0$ also
+satisfies the row of state $1$, $RH_1=y_1+H_2$, because $Q(R)=0$ (the computation above in reverse), and the row
+of state $0$; so it solves $RH=y+P_0H$, whose solution is unique.
+\end{proof}
+
+So any $n-2$ rates can be made hedged by choosing the wage differences as the coefficients of a polynomial with
+those roots. Let $1<\rho_1<\dots<\rho_{n-2}<1/\beta$ and write
+\[
+ \prod_{i=1}^{n-2}(R-\rho_i)=\sum_{j=1}^{n-1}c_jR^{\,n-1-j},\qquad c_1=1 .
+\]
+Each $c_j=(-1)^{j-1}e_{j-1}(\rho)$ is nonzero, where $e_k$ is the $k$-th elementary symmetric polynomial. Fix
+$y_0>\max_j(-c_j)$ (which is positive, since $-c_2=e_1(\rho)>0$) and put $y_j=y_0+c_j$ for $1\le j\le n-1$. Then
+all wages are positive and differ from $y_0$; they are pairwise distinct unless $\rho$ satisfies one of finitely
+many polynomial equations. Distinct wages are not needed in the proof below; we exclude these exceptional $\rho$
+only so that the wages are distinct. By Lemma~\ref{lem:hedgepoly} the hedged rates above one are exactly $\rho_1,\dots,\rho_{n-2}$.
+
+Finally let $P_\varepsilon=(1-\varepsilon)P_0+\varepsilon\1\1^\top/n$, which has full support, with stationary
+distribution $\pi_\varepsilon$ and $L_\varepsilon=\pi_\varepsilon y$.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge3$, $\beta\in(0,1)$, $q\in(0,1)$, and let the wages $y$ be constructed as above from
+$1<\rho_1<\dots<\rho_{n-2}<1/\beta$ (outside the exceptional set, so that the $n$ wages are distinct). There are $M_0>0$ and $\bar\gamma>1$ such that for every $\gamma\ge\bar\gamma$
+there are $\bar\delta(\gamma)>0$ and $\bar\varepsilon(\gamma)>0$ with the following property. For every
+$\delta\in(0,\bar\delta(\gamma)]$, every $\varepsilon\in(0,\bar\varepsilon(\gamma)]$ and every capital share
+$\alpha$ with $M=\alpha L_\varepsilon/(1-\alpha)\in(M_0,2M_0)$, the economy with transitions $P_\varepsilon$ has
+at least $2n-3$ stationary equilibria with a positive net interest rate and no stationary equilibrium with a
+nonpositive net interest rate.
+\end{theorem}
+
+\begin{proof}
+Put $h_i=\rho_i-1$ and choose sample rates
+\[
+ 0<s_1<h_1<s_2<h_2<\dots<h_{n-2}<s_{n-1}<1/\beta-1 .
+\]
+The $s_k$ are not hedged. Let $H^{(i)}$, $T_i$ and $\Delta_i$ be the objects of
+Proposition~\ref{prop:hedge} at $R=\rho_i$, and $W^{(k)}$ the minimal path values of Corollary~\ref{cor:growth}
+at $R=1+s_k$, all computed with $P_0$; none depends on $\gamma$, $\varepsilon$ or $\delta$. Put
+\[
+ M_0=\max_i\,(h_i+1)(\Delta_i+1).
+\]
+
+\emph{Hedged rates.} Apply Proposition~\ref{prop:hedge}(b) at $R=\rho_i$ with $T'=T_i$ and
+$g'^{\gamma}=(1+\beta\rho_i)/2$, so that $1-\beta\rho_ig'^{-\gamma}=(1-\beta\rho_i)/(1+\beta\rho_i)>0$. The
+off-pattern probability of $P_\varepsilon$ is at most $\varepsilon$. As $\gamma\to\infty$, $g'\to1$ and
+$k'\to h_i$, so $g'h_iT_i-k'\Delta_i\to h_i(T_i-\Delta_i)=h_i\min_jH^{(i)}_j>0$; hence there is $\gamma_1$ such
+that for $\gamma\ge\gamma_1$ and all $i$ the condition $g'h_iT_i>k'\Delta_i$ holds and $K=K_i(\gamma)$ is bounded
+by a constant $\bar K$. Condition \eqref{eq:C} holds when $\varepsilon\le\varepsilon_1(\gamma):=
+\min_i(1-\beta\rho_i)/((1+\beta\rho_i)\beta\rho_i)\,\bar K^{-\gamma}$. If also $\varepsilon\Delta_i\le1-g'$, then,
+because $T_i-\pi_\varepsilon H^{(i)}\le\Delta_i$ and $\delta<1$,
+\[
+ (h_i+\delta)A(h_i)\le(h_i+1)(\Delta_i+1)\le M_0<M .
+\]
+
+\emph{Sample rates.} Under $P_\varepsilon$ every transition of $P_0$ has probability at least
+$\underline p=(1-\varepsilon)\min(q,1-q)\ge\min(q,1-q)/2$ for $\varepsilon\le1/2$. By Lemma~\ref{lem:W},
+$\lambda_k:=\pi_0(y-s_kW^{(k)})>0$. Since $\pi_\varepsilon\to\pi_0$ as $\varepsilon\to0$, there is
+$\varepsilon_0\le1/2$ such that $\pi_\varepsilon(y-s_kW^{(k)})\ge\lambda_k/2$ for all $k$ and
+$\varepsilon\le\varepsilon_0$. Corollary~\ref{cor:growth} then gives
+\[
+ (s_k+\delta)A(s_k)\ \ge\ s_k\Bigl(\frac{\lambda_k\gamma}{2\kappa_k}-\max_jW^{(k)}_j\Bigr),\qquad
+ \kappa_k=-\log(\beta(1+s_k))+\log\frac{2}{\min(q,1-q)} ,
+\]
+which exceeds $2M_0>M$ for all $k$ when $\gamma\ge\gamma_2$. Put $\bar\gamma=\max(\gamma_1,\gamma_2)$.
+
+\emph{Nonpositive rates.} Fix $\gamma\ge\bar\gamma$ and let $\bar\delta(\gamma)\le(1-\beta^{1/(\gamma-1)})/2$
+satisfy $\bar\delta D<M_0(1-\beta^{1/\gamma})$. For $-\delta<r\le0$ we have $R\in(1-\delta,1]$, so
+$\beta R^{1-\gamma}\le\beta(1-\delta)^{1-\gamma}<1$, $\bar s<1$ and $g\le\beta^{1/\gamma}$, and
+Lemma~\ref{lem:floor}(b) gives
+\[
+ (r+\delta)A(r)\le\delta\,\frac{D}{1-\beta^{1/\gamma}}<M_0<M .
+\]
+So \eqref{eq:clearing} has no root with $r\le0$.
+
+\emph{Counting.} Let $\bar\varepsilon(\gamma)=\min(\varepsilon_0,\varepsilon_1(\gamma),
+\min_i(1-g'_i)/\Delta_i)$. For $\delta\le\bar\delta(\gamma)$ and $\varepsilon\le\bar\varepsilon(\gamma)$ the
+function $G(r)=(r+\delta)A(r)-M$ is continuous on $[0,s_{n-1}]$ by Lemma~\ref{lem:standard}(d), and its signs at
+\[
+ 0,\ s_1,\ h_1,\ s_2,\ \dots,\ h_{n-2},\ s_{n-1}
+\]
+are $-,+,-,+,\dots,-,+$. These are $2n-2$ points with $2n-3$ sign changes, so $G$ has a root in each of the
+$2n-3$ open intervals between consecutive points. The roots are positive and distinct, and by
+Lemma~\ref{lem:clearing} each is a stationary equilibrium.
+\end{proof}
+
+\begin{remark}
+The proof also shows where the equilibria lie: at least one in $(0,s_1)$ and at least two around each hedged rate
+$h_i$, one on each side. It does not count all equilibria; Section~\ref{sec:examples} shows that in the
+three-state example the computed asset supply crosses the target exactly three times.
+\end{remark}
+
+\begin{remark}
+The rare transitions are needed only for Lemma~\ref{lem:standard}, which requires a lowest wage state with a
+positive probability of staying. For the sparse chain $P_0$ itself, Proposition~\ref{prop:hedge}(a) and
+Corollary~\ref{cor:growth} hold for every stationary distribution, so the same sign pattern holds; what is
+missing there is only a reference result for continuity of mean assets in $r$.
+\end{remark}
+
+\section{Two certified examples}\label{sec:examples}
+
+The general theorem only says that risk aversion must be large enough. The bounds of Section~\ref{sec:bounds}
+are explicit, however, and can be evaluated with rigorous error control at given parameters. This section does
+so for three and four wage states.
+
+\begin{theorem}\label{thm:examples}
+Let $q=1/2$, $\beta=1/2$ and $P=(1-\varepsilon)P_0+\varepsilon\1\1^\top/n$.
+\begin{enumerate}
+\item[(i)] \emph{Three wage states.} $n=3$, $y=(1,\,31/20,\,37/400)$, $\gamma=200$, $\varepsilon=10^{-240}$. For
+every $\delta\in[1/5000,1/4000]$ and every capital share with $M=\alpha L/(1-\alpha)\in[13/100,7/50]$ (that is,
+$\alpha$ between $0.1249$ and $0.1333$), the economy has at least three stationary equilibria, one in each of
+$(0,143/400)$, $(143/400,13/20)$ and $(13/20,9/10)$, and none with $r\le0$.
+\item[(ii)] \emph{Four wage states.} $n=4$, $y=(31/10,\,41/10,\,1/10,\,531/100)$, $\gamma=10^4$,
+$\varepsilon=10^{-18000}$. For every $\delta\in[10^{-7},10^{-6}]$ and every capital share with
+$M\in[1,5]$ (that is, $\alpha$ between $0.2414$ and $0.6141$), the economy has at least five stationary
+equilibria, one in each of $(0,1/10)$, $(1/10,3/10)$, $(3/10,1/2)$, $(1/2,7/10)$ and $(7/10,9/10)$, and none
+with $r\le0$.
+\end{enumerate}
+\end{theorem}
+
+In (i) the hedged rate is $13/20$: $Q(R)=\frac{11}{20}R-\frac{363}{400}$ vanishes at $R=33/20$. In (ii) the
+wage differences are the coefficients of $(R-\frac{13}{10})(R-\frac{17}{10})=R^2-3R+\frac{221}{100}$, so the
+hedged rates are $3/10$ and $7/10$.
+
+\begin{proof}
+The program \texttt{certify\_examples.py} evaluates the inequalities of Section~\ref{sec:bounds} at
+the stated parameters, following the steps of the proof of Theorem~\ref{thm:main}. Inputs are exact rationals; the stationary distribution of $P$
+is computed exactly in rational arithmetic; all other quantities (powers with exponent $1/\gamma$, finite sums
+along paths of length $3000$, logarithms) are computed in interval arithmetic with outward rounding at 400 bits,
+so every printed bound is rigorous. For each example it checks:
+\begin{enumerate}
+\item the strip bound of Lemma~\ref{lem:floor}(b), $\delta\bar sD/(1-\beta^{1/\gamma})$ with the largest
+$\delta$ and $\bar s$ evaluated at $R=1-\delta$, is below the smallest target;
+\item at each hedged rate, the exact hedge (all successors share $H$), condition \eqref{eq:C} with $T'=T$ and
+$g'^\gamma=(1+\beta R)/2$, and that $(h+\delta)$ times the bound of Proposition~\ref{prop:hedge}(b) is below the
+smallest target, with the largest $\delta$;
+\item at each sample rate, that $(s+\delta)$ times the floor of Corollary~\ref{cor:floor} is above the largest
+target, with the smallest $\delta$, where for each state the path either stays in state $0$ whenever it is there
+or always moves on, and the better of the $2^n$ combinations is used.
+\end{enumerate}
+The certified numbers are in Table~\ref{tab:cert}. Continuity and the intermediate value theorem then give one
+root in each interval, as in the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Certified bounds on $(r+\delta)A(r)$ in Theorem~\ref{thm:examples}. Upper bounds use the largest
+$\delta$, lower bounds the smallest. All numbers are rounded outward from interval enclosures.}
+\label{tab:cert}
+\smallskip
+\begin{tabular}{@{}llllc@{}}
+\toprule
+Example & rate $r$ & type & bound on $(r+\delta)A(r)$ & target range\\
+\midrule
+(i) & $-\delta<r\le0$ & strip & $\le 0.1117$ & $[0.13,0.14]$\\
+    & $143/400$ & unhedged & $\ge 0.1589$ & \\
+    & $13/20$ & hedged & $\le 0.0895$ & \\
+    & $9/10$ & unhedged & $\ge 1.643$ & \\
+\midrule
+(ii) & $-\delta<r\le0$ & strip & $\le 0.0767$ & $[1,5]$\\
+     & $1/10$ & unhedged & $\ge 11.01$ & \\
+     & $3/10$ & hedged & $\le 0.4681$ & \\
+     & $1/2$ & unhedged & $\ge 5.901$ & \\
+     & $7/10$ & hedged & $\le 0.8681$ & \\
+     & $9/10$ & unhedged & $\ge 40.32$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{How extreme are the examples?} In example (i), wages differ by a factor $620/37\approx16.8$, and the
+lowest wage, $37/400$, is reached every third period of a cycle. Risk aversion $200$ is far above the values used
+in quantitative work; the off-pattern transitions have probability of order $10^{-240}$ per period, which plays
+no role for behaviour and is there only to satisfy the assumptions of Lemma~\ref{lem:standard}. Depreciation is
+at most $1/4000$ per period, and the capital share is about $0.13$. Example (ii) is more extreme still. The
+quantity $\beta(1-\delta)^{1-\gamma}$ is between $0.52$ and $0.53$ in (i) and about $0.50$ to $0.51$ in (ii).
+
+\paragraph{A numerical illustration.} The certificate does not solve the household problem. To see the asset
+supply curve itself, we solved the household problem of example (i) numerically, for the sparse chain $P_0$
+(transitions of probability $10^{-240}$ cannot be represented in floating point and have no visible effect), by
+time iteration on the Euler equation with an endogenous grid, computed in logarithms to avoid overflow at
+$\gamma=200$, and computed the stationary distribution by the lottery method on a grid of $5000$ asset points. The
+result is in Figure~\ref{fig:supply}. Asset supply rises from small values at low interest rates, falls to about
+$T-\pi H=0.1375$ (the bound of Proposition~\ref{prop:hedge}(a)) near the hedged rate $0.65$, and rises steeply
+again towards $1/\beta-1=1$. For a target in $[0.13,0.14]$ the computed curve crosses it three times, near
+$r\approx0.22$, $0.46$ and $0.73$ for $M=0.13$. These numbers are computed, not proved; they agree with all the certified bounds.
+At the hedged rate the computed mean, $0.13741$, is just below the bound $11/80=0.1375$ of
+Proposition~\ref{prop:hedge}(a), so that bound is nearly attained.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\linewidth,height=0.5\linewidth,xlabel={net interest rate $r$},
+  ylabel={$(r+\delta)A(r)$},ymode=log,xmin=0,xmax=1,ymin=0.005,ymax=20,
+  legend pos=north west,legend cell align=left]
+\addplot[thick,mark=*,mark size=1pt] table[x=r,y=G] {supply.dat};
+\addlegendentry{computed, sparse chain}
+\addplot[dashed,domain=0:1] {0.13};
+\addlegendentry{target $M=0.13$}
+\addplot[only marks,mark=triangle*,mark size=2.5pt] coordinates {(0.3575,0.1589) (0.9,1.643)};
+\addlegendentry{certified lower bounds}
+\addplot[only marks,mark=square*,mark size=2pt] coordinates {(0.65,0.0895)};
+\addlegendentry{certified upper bound}
+\end{axis}
+\end{tikzpicture}
+\caption{Example (i): computed capital supply times the rental rate, $(r+\delta)A(r)$ with $\delta=1/4000$, and
+the certified bounds of Table~\ref{tab:cert}. Logarithmic vertical scale.}
+\label{fig:supply}
+\end{figure}
+
+\section{Discussion and limits}\label{sec:discussion}
+
+\paragraph{What is shown.} In the canonical Aiyagari model with a zero borrowing limit, CRRA utility and
+Cobb--Douglas production, multiplicity of stationary equilibria does not require negative net returns: with
+three or more wage states there can be at least $2n-3$ equilibria, hence arbitrarily many, all with positive net
+returns, and none with nonpositive ones. The conjecture of Walsh~\cite{walsh2026} is therefore false for economies with three or
+more wage states. Whether it holds with two wage states is not decided here: our
+construction needs one random transition and at least two deterministic ones to produce a hedged rate between
+zero and $1/\beta-1$.
+
+\paragraph{Why large risk aversion.} The bound at a hedged rate does not depend on $\gamma$, while the floor at
+an unhedged rate grows like $\gamma$. Large $\gamma$ is therefore what separates the two; at moderate $\gamma$
+the floor of Corollary~\ref{cor:growth} is not informative, and we do not know whether positive-return
+multiplicity occurs there. Nothing here bears on the frequency of multiplicity in calibrated economies, on the
+stability of the equilibria, or on transition dynamics.
+
+\paragraph{Why rare transitions and small depreciation.} The off-pattern transitions must be rare enough that
+they do not destroy the hedge; condition \eqref{eq:C} asks for probabilities of order $K^{-\gamma}$, which is
+astronomically small when $\gamma$ is large. Small depreciation keeps the clearing function below the target on
+the whole nonpositive range; it plays no other role.
+
+\paragraph{What is not covered.} We have not studied continuous time, where Achdou, Han, Lasry, Lions and Moll~\cite{achdou} and H\"{o}fer~\cite{hofer}
+provide the household theory, borrowing limits other than zero, or production functions other than
+Cobb--Douglas. Uniqueness results under small wage dispersion, which would complement the construction, are also
+not part of this paper.
+
+\section{How this work was carried out}
+
+The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.3 (OpenAI)
+and Claude Fable 5.2 (Anthropic), under the author's direction and step-by-step guidance. The author chose the
+problem, directed the work at each stage, decided which results to pursue and set the standards of verification.
+Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the
+computations and to draft the text. The author has read the statements of the results and followed the overall
+structure of the proofs, but has not checked every argument line by line. The line-by-line verification was
+delegated to a second AI system, Claude Fable 5.2, which checked the arguments separately and corrected them where
+needed. The author is responsible for the content and for any errors. The results have not yet been peer
+reviewed.
+
+\paragraph{Status of the claims:} Lemmas~\ref{lem:floor}, \ref{lem:W} and~\ref{lem:hedgepoly},
+Propositions~\ref{prop:hedge} and~\ref{prop:path}, their corollaries and Theorem~\ref{thm:main} are proved in the
+text. Lemma~\ref{lem:standard} collects known results and is taken from Ma, Stachurski and Toda~\cite{mst} and A\c{c}\i{}kg\"{o}z~\cite{acikgoz}.
+Theorem~\ref{thm:examples} is proved by the inequalities of Section~\ref{sec:bounds} together with numbers
+computed in rigorous interval arithmetic. The asset supply curve in Figure~\ref{fig:supply} and the three crossing
+points quoted in Section~\ref{sec:examples} are computed only.
+
+\paragraph{Limits:} The examples use very high risk aversion ($200$ and $10^4$), transitions outside a sparse
+pattern with probabilities of $10^{-240}$ and less, depreciation of at most $1/4000$, and a large wage spread.
+They are counterexamples, not calibrations or evidence about actual economies. The theorem gives a lower bound on
+the number of equilibria, not the number. The two-state case and moderate risk aversion are open.
+
+\paragraph{Programs and saved outputs:} \texttt{code/certify\_examples.py} (Python with mpmath; about two
+minutes) prints the certificate of Theorem~\ref{thm:examples} and Table~\ref{tab:cert};
+\texttt{code/solve\_household.py} (Python with NumPy; eight to fifteen minutes) computes the curve of
+Figure~\ref{fig:supply}. Their outputs are saved in \texttt{results/}.
+
+\begin{thebibliography}{99}
+\bibitem{achdou}
+Achdou, Y., Han, J., Lasry, J.-M., Lions, P.-L., and Moll, B. (2022). Income and wealth distribution in
+macroeconomics: a continuous-time approach. \emph{Review of Economic Studies} 89(1), 45--86.
+\url{https://doi.org/10.1093/restud/rdab002}
+
+\bibitem{acikgoz}
+A\c{c}\i{}kg\"{o}z, Ö.~T. (2018). On the existence and uniqueness of stationary equilibrium in Bewley economies with
+production. \emph{Journal of Economic Theory} 173, 18--55. \url{https://doi.org/10.1016/j.jet.2017.10.006}.
+Working-paper version: MPRA Paper 71066 (2016), \url{https://mpra.ub.uni-muenchen.de/71066/}
+
+\bibitem{aiyagari}
+Aiyagari, S.~R. (1994). Uninsured idiosyncratic risk and aggregate saving. \emph{Quarterly Journal of
+Economics} 109(3), 659--684. \url{https://doi.org/10.2307/2118417}
+
+\bibitem{hirano_toda}
+Hirano, T., and Toda, A.~A. (2025). Bubble necessity theorem. \emph{Journal of Political Economy} 133(1),
+111--145. \url{https://doi.org/10.1086/732528}
+
+\bibitem{hofer}
+H\"{o}fer, F. (2026). Stationary heterogeneous-agent models in continuous time. arXiv:2510.26065, version 2 of 5
+June 2026. \url{https://arxiv.org/abs/2510.26065}
+
+\bibitem{huggett}
+Huggett, M. (1993). The risk-free rate in heterogeneous-agent incomplete-insurance economies. \emph{Journal of
+Economic Dynamics and Control} 17(5--6), 953--969. \url{https://doi.org/10.1016/0165-1889(93)90024-M}
+
+\bibitem{light2020}
+Light, B. (2020). Uniqueness of equilibrium in a Bewley--Aiyagari model. \emph{Economic Theory} 69(2),
+435--450. \url{https://doi.org/10.1007/s00199-018-1167-z}
+
+\bibitem{light2023}
+Light, B. (2023). General equilibrium in a heterogeneous-agent incomplete-market economy with many consumption
+goods and a risk-free bond. \emph{Operations Research} 71(4), 1093--1111.
+\url{https://doi.org/10.1287/opre.2023.2442}
+
+\bibitem{mst}
+Ma, Q., Stachurski, J., and Toda, A.~A. (2020). The income fluctuation problem and the evolution of wealth.
+\emph{Journal of Economic Theory} 187, 105003. \url{https://doi.org/10.1016/j.jet.2020.105003}
+
+\bibitem{proehl}
+Pr\"{o}hl, E. (2025). Existence and uniqueness of recursive equilibria with aggregate and idiosyncratic risk.
+Working paper, version of 20 August 2025 (first version 2018). SSRN 3250651,
+\url{https://doi.org/10.2139/ssrn.3250651}
+
+\bibitem{slp}
+Stokey, N.~L., and Lucas, R.~E., Jr., with Prescott, E.~C. (1989). \emph{Recursive Methods in Economic
+Dynamics}. Harvard University Press.
+
+\bibitem{toda2017}
+Toda, A.~A. (2017). Huggett economies with multiple stationary equilibria. \emph{Journal of Economic Dynamics
+and Control} 84, 77--90. \url{https://doi.org/10.1016/j.jedc.2017.09.002}
+
+\bibitem{toda_walsh}
+Toda, A.~A., and Walsh, K.~J. (2024). Recent advances on uniqueness of competitive equilibrium. \emph{Journal of
+Mathematical Economics} 113, 103008. \url{https://doi.org/10.1016/j.jmateco.2024.103008}
+
+\bibitem{walsh2026}
+Walsh, K.~J. (2026). Proof of steady-state multiplicity in Aiyagari. arXiv:2609.03730, version 1 of 3 September
+2026. \url{https://arxiv.org/abs/2609.03730}
+
+\bibitem{walsh_young}
+Walsh, K.~J., and Young, E.~R. (2024). Equilibrium multiplicity in Aiyagari and Krusell--Smith. Federal
+Reserve Bank of Cleveland Working Paper 24-13. \url{https://doi.org/10.26509/frbc-wp-202413}
+\end{thebibliography}
+
+\appendix
+\section{Details of the certificate}\label{app:cert}
+
+This appendix lists the quantities that enter Theorem~\ref{thm:examples}, as printed by
+\texttt{certify\_examples.py}. Fractions are exact; decimals are endpoints of interval enclosures rounded
+outward.
+
+\paragraph{Example (i).} With $q=1/2$ the stationary distribution of $P_0$ is $\pi_0=(1/2,1/4,1/4)$ and
+$L_0=0.910625$; the exact stationary distribution of $P$ differs from $\pi_0$ by terms of order $10^{-240}$.
+At the hedged rate $13/20$,
+\[
+ H=\Bigl(\frac{20}{13},\ \frac{20}{13},\ \frac{257}{260}\Bigr),\qquad T=\frac{20}{13},\qquad
+ \Delta=\frac{11}{20},\qquad T-\pi_0H=\frac{\Delta}{4}=\frac{11}{80}=0.1375 .
+\]
+States $0$ and $1$, the two successors of state $0$, share the value $20/13$, which is the hedge. With $T'=T$ and
+$g'^{200}=(1+\beta R)/2$, condition \eqref{eq:C} holds with a margin of $13.57$ in natural logarithms (the program uses the largest
+off-pattern probability of a row, $2\varepsilon/3$), that is, it would
+still hold with $\varepsilon$ more than $10^5$ times larger; the correction term $\varepsilon\Delta/(1-g')$ is
+of order $10^{-237}$. Multiplying by $13/20+1/4000$ gives the entry $0.0895$ of Table~\ref{tab:cert}.
+
+At $r=143/400$ the floor of Corollary~\ref{cor:floor} is largest when every state uses the path that moves on
+from state $0$ (the cycle $0\to1\to2\to0$); at $r=9/10$ it is largest when every state uses the path that stays
+in state $0$. At the lower rate the cycle, which contains the low wage $37/400$, has the lower present value of
+wages; at the higher rate the wage $31/20$ that comes next in the cycle weighs more, and staying at the wage $1$
+has the lower present value.
+Paths are truncated at $3000$ periods, which only lowers $\Phi$ and so keeps the bound valid. The floors are
+$A(143/400)\ge0.4444$ and $A(9/10)\ge1.825$; the numerical solution gives $0.622$ and $5.32$.
+
+For the nonpositive strip, $\bar s$ is evaluated at $R=1-1/4000$, where $\bar s^{200}=\beta(1-1/4000)^{-199}
+\approx0.526$, and the bound is $\delta\bar sD/(1-\beta^{1/200})\le0.1117$.
+
+\paragraph{Example (ii).} With $q=1/2$, $\pi_0=(2/5,1/5,1/5,1/5)$ and $L_0=3.142$. At the hedged rates,
+\[
+ r=\tfrac{3}{10}:\ H=\Bigl(\tfrac{31}{3},\tfrac{31}{3},\tfrac{28}{3},\tfrac{361}{30}\Bigr),\quad
+ r=\tfrac{7}{10}:\ H=\Bigl(\tfrac{31}{7},\tfrac{31}{7},\tfrac{24}{7},\tfrac{401}{70}\Bigr),
+\]
+so that $T-\pi_0H$ equals $1.56$ and $1.24$. Condition \eqref{eq:C} holds with logarithmic margins $3558$ and
+$1155$. At $r=1/10$ and $r=9/10$ the floor is largest with the paths that stay in state $0$, and at $r=1/2$ with
+the paths that move on.
+
+\paragraph{Arithmetic.} All operations other than the exact rational ones (the stationary distribution of $P$,
+the vectors $H$, the targets) use the interval type of the Python library \texttt{mpmath} with a working
+precision of 400 bits. Each interval operation returns an interval that contains the exact result, so every
+inequality reported as true holds for the exact numbers. Exponents $1/\gamma$ are computed as
+$\exp(\log(\cdot)/\gamma)$ on intervals. The two runs of the program give identical output.
+
+\section{Numerical method for Figure~\ref{fig:supply}}\label{app:num}
+
+The household problem of example (i) with the sparse chain $P_0$ is solved by time iteration with an endogenous
+grid of $1600$ saving levels on $[0,40]$ ($400$ equally spaced on $[0,1)$, $1200$ geometrically spaced on
+$[1,40]$). Consumption next period is interpolated linearly in cash on hand and extrapolated linearly above the
+grid. The Euler equation is solved in logarithms,
+\[
+ \log c=-\frac1\gamma\Bigl[\log(\beta R)+\log\sum_iP_{ji}\exp\bigl(-\gamma\log c_i\bigr)\Bigr],
+\]
+with the sum evaluated by the log-sum-exp rule, so that $c^{-200}$ is never formed. Iteration stops when the
+largest change of consumption on the grid is below $10^{-12}$. The stationary distribution is computed on $5000$
+asset points on $[0,40]$ by assigning the mass at each point to the two neighbours of the chosen saving level with
+linear weights, and iterating until the total variation of the change is below $10^{-13}$. The program solves
+$39$ interest rates in eight to fifteen minutes; two runs give identical output. The computed values are not used in
+any proof.
+
+\end{document}
