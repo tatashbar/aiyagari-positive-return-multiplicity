@@ -1,7 +1,7 @@
 # Multiple Stationary Equilibria with Positive Interest Rates in the Aiyagari Model
 
 Tohid Atashbar. Version 1.1, 26 December 2026. Not yet peer reviewed.
-DOI: https://doi.org/10.5281/zenodo.25306843 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25306844
+DOI: https://doi.org/10.5281/zenodo.25306843 (all versions). Version 1.1: https://doi.org/10.5281/zenodo.25671079. Version 1.0: https://doi.org/10.5281/zenodo.25306844
 
 Version 1.1 adds the reference to Liu and Tian and revises the sentences on the two-state case.
 
