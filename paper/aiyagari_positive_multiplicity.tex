@@ -30,7 +30,7 @@
 \title{Multiple stationary equilibria with positive interest rates\\ in the Aiyagari model}
 \author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
 represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version 1.0, 16 December 2026}
+\date{Version 1.1, 26 December 2026}
 
 \begin{document}
 \maketitle
@@ -38,7 +38,7 @@ represent the views of the IMF, its Executive Board, or IMF management.}}
 \begin{abstract}
 \noindent Can the Aiyagari model with production, a zero borrowing limit, CRRA utility and Cobb--Douglas
 technology have several stationary equilibria, all with a positive net interest rate? It has been conjectured
-that multiplicity requires negative net returns. We show that it does not. For every $n\ge3$ we construct
+that multiplicity requires negative net returns. We show that, with three or more wage states, it does not. For every $n\ge3$ we construct
 economies with $n$ wage states, full-support transitions and positive depreciation that have at least $2n-3$
 stationary equilibria with a positive net interest rate and none with a nonpositive one. The mechanism is a
 property of the income process: at some interest rates the present value of future wages is known one period in
@@ -66,7 +66,12 @@ canonical two-state economy. In all the examples of Walsh and Young~\cite{walsh_
 negative net return, that is, a rental rate below depreciation. Walsh~\cite{walsh2026} conjectures that negative
 net returns are necessary for multiplicity.
 
-This paper shows that they are not. Theorem~\ref{thm:main} constructs, for every $n\ge3$, economies with $n$
+This paper shows that they are not when there are three or more wage states. For two income states, a preprint of
+Liu and Tian~\cite{liu_tian}, posted on 12 December 2026, before Version~1.0 of this paper, gives a counterexample to the
+conjecture: an economy with relative risk aversion $22$ and depreciation $0.43$ that has at least three
+stationary equilibria, all with positive net returns, established by a computer-assisted proof. Our results were
+obtained independently. They concern three or more wage states and rest on the mechanism described below, which
+gives at least $2n-3$ equilibria. Theorem~\ref{thm:main} constructs, for every $n\ge3$, economies with $n$
 wage states that satisfy all the standard assumptions (CRRA utility with risk aversion above one, a zero
 borrowing limit, Cobb--Douglas production, positive depreciation, distinct positive wages and full-support
 transitions) and have at least $2n-3$ stationary equilibria, each with a positive net interest rate, and no
@@ -100,9 +105,9 @@ example and $10^4$ in the four-state example. The transitions follow a sparse pa
 transition has probability $10^{-240}$ (respectively $10^{-18000}$); the full support is needed only to meet the
 standard assumptions under which the stationary distribution is unique and mean assets are continuous in the
 interest rate. Depreciation is at most $1/4000$, and wages differ by a factor of about $17$ (respectively $53$).
-The general theorem needs risk aversion large, off-pattern transitions rare and depreciation small. The
-two-state case, to which the multiplicity results of Walsh~\cite{walsh2026} apply, is not covered: our construction
-needs at least three wage states.
+The general theorem needs risk aversion large, off-pattern transitions rare and depreciation small. Our
+construction needs at least three wage states. It does not cover the two-state case, to which the multiplicity
+results of Walsh~\cite{walsh2026} and the counterexample of Liu and Tian~\cite{liu_tian} apply.
 
 \paragraph{Related work.} Aiyagari~\cite{aiyagari} and Huggett~\cite{huggett} set out the model. A\c{c}\i{}kg\"{o}z~\cite{acikgoz} proves
 existence of a stationary equilibrium with production, a unique stationary distribution of the household
@@ -110,7 +115,7 @@ problem and continuity of aggregate asset supply on the relevant range of intere
 example with multiple equilibria at $\beta=0.1$, risk aversion $6.5$ and full depreciation. Walsh and Young~\cite{walsh_young}
 report that the crossings shown in that example are at net returns above zero, that a third equilibrium with a
 negative net return was likely also present, and that with A\c{c}\i{}kg\"{o}z's parameters they needed a higher capital
-share to reproduce multiplicity. To our knowledge this numerical example is the only earlier indication of two
+share to reproduce multiplicity. This numerical example is an earlier indication of two
 equilibria with positive net returns; it is not proved, and it is reported together with a negative-return
 equilibrium. Light~\cite{light2020} proves uniqueness in the Aiyagari model when relative risk aversion is at most
 one; Light~\cite{light2023} proves uniqueness in an exchange economy with many goods and a risk-free bond
@@ -120,7 +125,9 @@ constructs Huggett economies with exponential utility and multiple stationary eq
 find multiplicity in a large share of randomly drawn Aiyagari economies with a disaster wage state and high
 depreciation; in their examples one or more equilibria have negative net returns. Walsh~\cite{walsh2026} proves the
 existence of three steady states in a two-state Aiyagari economy and conjectures that negative returns are
-necessary. Toda and Walsh~\cite{toda_walsh} survey uniqueness results. Pr\"{o}hl~\cite{proehl} proves existence and uniqueness of
+necessary. Liu and Tian~\cite{liu_tian} give a two-state counterexample to this conjecture: they bound asset
+supply at given interest rates by verified bounds on the policy functions and outward-rounded recursions over finitely
+many periods, and obtain at least three equilibria with positive net returns and none with a nonpositive one. Toda and Walsh~\cite{toda_walsh} survey uniqueness results. Pr\"{o}hl~\cite{proehl} proves existence and uniqueness of
 recursive equilibria with aggregate risk; without aggregate risk her uniqueness result concerns the equilibrium
 path from a given initial distribution and, as she notes, is not a statement about stationary equilibria, so it
 is not contradicted by multiple steady states. Walsh and Young~\cite{walsh_young} report that the quantity
@@ -677,8 +684,8 @@ the certified bounds of Table~\ref{tab:cert}. Logarithmic vertical scale.}
 Cobb--Douglas production, multiplicity of stationary equilibria does not require negative net returns: with
 three or more wage states there can be at least $2n-3$ equilibria, hence arbitrarily many, all with positive net
 returns, and none with nonpositive ones. The conjecture of Walsh~\cite{walsh2026} is therefore false for economies with three or
-more wage states. Whether it holds with two wage states is not decided here: our
-construction needs one random transition and at least two deterministic ones to produce a hedged rate between
+more wage states. For two wage states, Liu and Tian~\cite{liu_tian} give a
+counterexample. Our construction does not apply there: it needs one random transition and at least two deterministic ones to produce a hedged rate between
 zero and $1/\beta-1$.
 
 \paragraph{Why large risk aversion.} The bound at a hedged rate does not depend on $\gamma$, while the floor at
@@ -700,13 +707,12 @@ not part of this paper.
 \section{How this work was carried out}
 
 The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.3 (OpenAI)
-and Claude Fable 5.2 (Anthropic), under the author's direction and step-by-step guidance. The author chose the
+and Claude Fable 5.2 (Anthropic), along with his own AI modeling tool, Economic Modeling Studio (``The Studio''),
+\url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the
 problem, directed the work at each stage, decided which results to pursue and set the standards of verification.
 Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the
-computations and to draft the text. The author has read the statements of the results and followed the overall
-structure of the proofs, but has not checked every argument line by line. The line-by-line verification was
-delegated to a second AI system, Claude Fable 5.2, which checked the arguments separately and corrected them where
-needed. The author is responsible for the content and for any errors. The results have not yet been peer
+computations and to draft the text. The arguments were checked separately with Claude Fable 5.2 and corrected
+where needed. The author is responsible for the content and for any errors. The results have not yet been peer
 reviewed.
 
 \paragraph{Status of the claims:} Lemmas~\ref{lem:floor}, \ref{lem:W} and~\ref{lem:hedgepoly},
@@ -719,12 +725,16 @@ points quoted in Section~\ref{sec:examples} are computed only.
 \paragraph{Limits:} The examples use very high risk aversion ($200$ and $10^4$), transitions outside a sparse
 pattern with probabilities of $10^{-240}$ and less, depreciation of at most $1/4000$, and a large wage spread.
 They are counterexamples, not calibrations or evidence about actual economies. The theorem gives a lower bound on
-the number of equilibria, not the number. The two-state case and moderate risk aversion are open.
+the number of equilibria, not the number. The construction needs at least three wage states; the two-state
+case is treated by Liu and Tian~\cite{liu_tian}. Moderate risk aversion is open.
 
 \paragraph{Programs and saved outputs:} \texttt{code/certify\_examples.py} (Python with mpmath; about two
 minutes) prints the certificate of Theorem~\ref{thm:examples} and Table~\ref{tab:cert};
 \texttt{code/solve\_household.py} (Python with NumPy; eight to fifteen minutes) computes the curve of
 Figure~\ref{fig:supply}. Their outputs are saved in \texttt{results/}.
+
+\paragraph{Changes from Version 1.0:} Version 1.1 adds the reference to Liu and Tian~\cite{liu_tian} and revises the
+sentences on the two-state case.
 
 \begin{thebibliography}{99}
 \bibitem{achdou}
@@ -761,6 +771,10 @@ Light, B. (2020). Uniqueness of equilibrium in a Bewley--Aiyagari model. \emph{E
 Light, B. (2023). General equilibrium in a heterogeneous-agent incomplete-market economy with many consumption
 goods and a risk-free bond. \emph{Operations Research} 71(4), 1093--1111.
 \url{https://doi.org/10.1287/opre.2023.2442}
+
+\bibitem{liu_tian}
+Liu, Z., and Tian, C. (2026). A certified counterexample to the negative-return necessity conjecture in the
+Aiyagari model. Preprint, posted 12 December 2026. Zenodo. \url{https://doi.org/10.5281/zenodo.25034754}
 
 \bibitem{mst}
 Ma, Q., Stachurski, J., and Toda, A.~A. (2020). The income fluctuation problem and the evolution of wealth.

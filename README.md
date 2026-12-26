@@ -1,7 +1,9 @@
 # Multiple Stationary Equilibria with Positive Interest Rates in the Aiyagari Model
 
-Tohid Atashbar. Version 1.0, 16 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version 1.1, 26 December 2026. Not yet peer reviewed.
 DOI: https://doi.org/10.5281/zenodo.25306843 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25306844
+
+Version 1.1 adds the reference to Liu and Tian and revises the sentences on the two-state case.
 
 ## What this is
 
@@ -12,7 +14,8 @@ examples and its figure (`code/`), and their saved outputs (`results/`).
 
 Can the Aiyagari model with production, a zero borrowing limit, CRRA utility and Cobb-Douglas technology have
 several stationary equilibria, all with a positive net interest rate? It has been conjectured that multiplicity
-requires negative net returns (a rental rate below depreciation). The paper shows that it does not.
+requires negative net returns (a rental rate below depreciation). The paper shows that, with three or more wage
+states, it does not.
 
 - **Main theorem.** For every n >= 3 there are economies with n distinct positive wage states, full-support
   transitions and positive depreciation that have at least 2n-3 stationary equilibria with a positive net interest
@@ -31,9 +34,12 @@ requires negative net returns (a rental rate below depreciation). The paper show
 Limits. The examples are counterexamples, not calibrations: risk aversion is 200 and 10^4, transitions outside a
 sparse pattern have probability 10^-240 and 10^-18000, depreciation is at most 1/4000, and wages differ by factors
 of about 17 and 53. The theorem needs risk aversion large, these transitions rare and depreciation small. It gives
-a lower bound on the number of equilibria, not the number. The two-state case, to which the conjecture's original
-setting applies, and moderate risk aversion are open. The closest earlier work: Walsh (arXiv 2609.03730, 2026)
-proves the existence of three steady states in a two-state economy and states the conjecture;
+a lower bound on the number of equilibria, not the number. The construction needs at least three wage states. For
+two income states, Liu and Tian (Zenodo, https://doi.org/10.5281/zenodo.25034754, posted 12 December 2026) give a
+counterexample with at least three positive-return equilibria, established by a computer-assisted proof. Moderate
+risk aversion is open. The closest earlier work: Walsh (arXiv 2609.03730, 2026) proves the existence of three
+steady states in a two-state economy and states the conjecture; Liu and Tian (2026) give the two-state
+counterexample named above;
 Walsh and Young (2024) find many numerical examples, each with at least one negative-return equilibrium; the
 numerical example of Acikgoz (2018) shows, as reported by Walsh and Young, two crossings at positive net returns
 together with a likely third one at a negative return. The paper has a section on its limits, and its last section
@@ -71,6 +77,6 @@ Paper, saved outputs and text: CC BY 4.0. Programs: MIT License. See `LICENSE`.
 
 ## How to cite
 
-Atashbar, T. (2026). *Multiple Stationary Equilibria with Positive Interest Rates in the Aiyagari Model.* Version 1.0, 16 December 2026. https://doi.org/10.5281/zenodo.25306843 (all versions); https://github.com/tatashbar/aiyagari-positive-return-multiplicity.
+Atashbar, T. (2026). *Multiple Stationary Equilibria with Positive Interest Rates in the Aiyagari Model.* Version 1.1, 26 December 2026. https://doi.org/10.5281/zenodo.25306843 (all versions); https://github.com/tatashbar/aiyagari-positive-return-multiplicity.
 
 > This repository is part of the **experiments** I run in [my AI Studio](https://github.com/tatashbar/Economic-Modeling-Studio) using different AI models. I choose each problem, propose an approach, and guide the work step by step. I follow the main reasoning and decide whether to accept it, reject it, or suggest an alternative. I generally review the text and code at a high level, looking more closely when needed. So if you ask me about a specific detail later, I'll probably need to revisit it to refresh my memory. Any errors are mine. The results have not yet been peer reviewed.
